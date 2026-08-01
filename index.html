@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「AI×Amazon」スタートガイド | きの子と、ちいさな一歩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f1e5;
+    --cream-deep:#efe4cd;
+    --ink:#2a2318;
+    --ink-soft:#4d4030;
+    --moss:#4f5d3a;
+    --moss-deep:#2f3a1a;
+    --brick:#9a3235;
+    --brick-soft:#c96a5e;
+    --gold:#a97d1c;
+    --card:#fffdf8;
+    --line: rgba(58,50,38,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New", sans-serif;
+    font-weight:500;
+    line-height:1.9;
+    font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:"Shippori Mincho B1", serif;
+    font-weight:700;
+    color:var(--moss-deep);
+    letter-spacing:0.03em;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  a{color:var(--brick);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 48px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(166,61,64,0.09), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(79,93,58,0.10), transparent 50%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--moss-deep);color:#fff8ea;
+    font-size:12.5px;font-weight:700;letter-spacing:0.08em;
+    padding:6px 14px;border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    font-size:clamp(24px, 5vw, 36px);
+    line-height:1.6;
+    margin:0 0 14px;
+    background-color:var(--brick);
+    color:#ffffff;
+    padding:0.55em 0.6em;
+    border-radius:6px;
+  }
+  .hero h1 .accent{color:var(--cream);
+	font-size:48px;}
+  .hero p.lead{
+    font-size:17.5px;color:var(--ink-soft);max-width:86ch;margin:0 0 28px;
+  }
+  .hero-figure{
+    display:flex;align-items:center;gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px 18px;
+  }
+  .avatar-ph{
+    flex:0 0 auto;width:76px;height:76px;border-radius:16px;
+    background:repeating-linear-gradient(45deg, #ece2c9, #ece2c9 8px, #e4d8ba 8px, #e4d8ba 16px);
+    border:1.5px dashed var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--ink-soft);text-align:center;padding:4px;
+  }
+  .hero-figure .who{font-size:15px;color:var(--ink-soft);}
+  .hero-figure .who b{color:var(--ink);font-weight:700;}
+
+  .conditions{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;
+  }
+  .pill{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:8px 16px;font-size:17.5px;color:var(--moss-deep);font-weight:700;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:46px 0;}
+  .section-title{
+    font-size:22px;margin:0 0 6px;
+  }
+  .section-kicker{
+    font-size:12.5px;letter-spacing:0.14em;color:var(--brick);font-weight:700;
+    text-transform:uppercase;margin-bottom:8px;display:block;
+  }
+
+  /* ---------- FLOW OVERVIEW (trail) ---------- */
+  .trail{
+    position:relative;
+    margin:28px 0 8px;
+    padding-left:6px;
+  }
+  .trail-line{
+    position:absolute;left:29px;top:14px;bottom:14px;width:2px;
+    background-image:linear-gradient(var(--line), var(--line));
+    background-size:2px 10px;
+    background-repeat:repeat-y;
+  }
+  .trail-item{
+    position:relative;display:flex;gap:18px;padding:14px 0;
+  }
+  .trail-step{
+    flex:0 0 auto;width:58px;height:58px;border-radius:50%;
+    background:var(--moss);color:#fff8ea;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:22px;
+    box-shadow:0 3px 0 var(--moss-deep);
+    z-index:1;
+  }
+  .trail-item:nth-child(2) .trail-step{background:var(--brick);box-shadow:0 3px 0 #7c2c2e;}
+  .trail-item:nth-child(3) .trail-step{background:var(--gold);box-shadow:0 3px 0 #96731f;color:#3a3226;}
+  .trail-item:nth-child(4) .trail-step{background:var(--moss-deep);box-shadow:0 3px 0 #232b12;}
+  .trail-text{padding-top:8px;}
+  .trail-text b{font-size:16px;color:var(--ink);}
+  .trail-text span{display:block;font-size:15px;color:var(--ink-soft);margin-top:2px;}
+
+  /* ---------- STEP CARDS ---------- */
+  .step-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:28px 26px;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .step-eyebrow{
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  }
+  .step-num{
+    font-family:"Shippori Mincho B1",serif;
+    font-size:14px;color:#fff8ea;background:var(--moss);
+    border-radius:8px;padding:3px 11px;
+  }
+  .step-card h3{font-size:19px;margin:0;}
+  .step-card p{margin:10px 0;color:var(--ink);}
+  .step-card .sub{color:var(--ink-soft);font-size:16px;}
+
+  .action{
+    background:var(--cream-deep);
+    border-radius:14px;
+    padding:14px 16px;
+    margin:14px 0;
+    font-size:16px;
+  }
+  .action b{color:var(--moss-deep);}
+
+  .prompt-box{
+    background:#2c2620;color:#f4ecdb;
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:15px;
+    line-height:1.95;
+    margin:14px 0;
+    white-space:pre-wrap;
+    position:relative;
+  }
+  .prompt-box .tag{
+    position:absolute;top:-10px;left:14px;
+    background:var(--gold);color:#3a3226;font-size:11px;font-weight:700;
+    padding:3px 10px;border-radius:999px;
+  }
+
+  .tip{
+    display:flex;gap:10px;
+    background:#fbf6e8;
+    border-left:3px solid var(--gold);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:15.5px;
+    margin:14px 0;
+    color:var(--ink-soft);
+  }
+  .tip b{display:block;color:var(--ink);margin-bottom:4px;}
+
+  .fix{
+    display:flex;gap:10px;
+    background:#fbecec;
+    border-left:3px solid var(--brick);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:15.5px;
+    margin:14px 0;
+    color:#4a2323;
+  }
+  .fix b{display:block;color:var(--brick);margin-bottom:4px;}
+
+  /* ---------- IMAGE PLACEHOLDER ---------- */
+  .img-ph{
+    border:1.5px dashed var(--gold);
+    border-radius:14px;
+    background:repeating-linear-gradient(135deg, #f2ead4, #f2ead4 10px, #ece1c4 10px, #ece1c4 20px);
+    padding:22px 16px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin:16px 0;
+  }
+  .img-ph .icon{font-size:22px;display:block;margin-bottom:6px;}
+
+  /* ---------- WARNING SIGNBOARD ---------- */
+  .signboard{
+    background:var(--moss-deep);
+    color:#f4ecdb;
+    border-radius:24px;
+    padding:32px 28px;
+    margin:8px 0 0;
+  }
+  .signboard h2{color:#f4ecdb;font-size:25px;margin:0 0 6px;}
+  .signboard .section-kicker{color:var(--gold);}
+  .rule{
+    display:flex;gap:14px;
+    padding:16px 0;
+    border-top:1px solid rgba(244,236,219,0.16);
+  }
+  .rule:first-of-type{border-top:none;}
+  .rule .n{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:var(--gold);color:#3a3226;font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Shippori Mincho B1",serif;
+  }
+  .rule b{color:#fff8ea;font-size:17.5px;}
+  .rule p{margin:4px 0 0;font-size:15.5px;color:#f0e8d4;}
+
+  /* ---------- DISCLOSURE ---------- */
+  .disclosure{
+    background:var(--cream-deep);
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:22px 0;
+  }
+  .follow-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--cap-red);
+	  
+    color:#fff;
+    text-decoration:none;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;
+    font-size:17px;
+    padding:16px 34px;
+    border-radius:999px;
+    box-shadow:0 6px 0 var(--cap-red-deep);
+  }
+  footer{
+    text-align:center;
+    padding:44px 0 60px;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+  footer .paws{letter-spacing:10px;font-size:13px;margin-bottom:14px;color:var(--brick-soft);}
+
+  @media (max-width:600px){
+    .hero{padding:44px 0 32px;}
+    .step-card{padding:22px 18px;}
+    .signboard{padding:26px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">🍄 きの子の在宅ワーク研究室</span>
+    <h1><span style="white-space:nowrap;">スキルなし・在庫なし・費用ゼロ。</span><br><span class="accent">「AI×Amazon」ガイド</h1>
+	    <img src="images/img1.jpg" style="width:100%; border-radius:14px;">
+
+    <p class="lead">むずかしい専門知識はいりません。AIに手伝ってもらいながら、おうちで少しずつ育てていく「AI×Amazonアソシエイト」のはじめかたを、順番にお話しします。🐾</p>
+
+ 
+
+    <div class="conditions">
+      <span class="pill">✅ 特別なスキル不要</span>
+      <span class="pill">✅ 在庫を持たない</span>
+      <span class="pill">✅ 初期費用ゼロ</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <span class="section-kicker">Overview</span>
+    <h2 class="section-title">全体の流れは、たった4ステップ</h2>
+    <div class="trail">
+      <div class="trail-line"></div>
+      <div class="trail-item">
+        <div class="trail-step">1</div>
+        <div class="trail-text"><b>準備</b><span>Amazonアソシエイトのアカウントを開設する</span></div>
+      </div>
+      <div class="trail-item">
+        <div class="trail-step">2</div>
+        <div class="trail-text"><b>リサーチ</b><span>AIに「売れやすい商品」を探してもらう</span></div>
+      </div>
+      <div class="trail-item">
+        <div class="trail-step">3</div>
+        <div class="trail-text"><b>作成</b><span>AIに紹介文・台本を書いてもらう</span></div>
+      </div>
+      <div class="trail-item">
+        <div class="trail-step">4</div>
+        <div class="trail-text"><b>投稿</b><span>SNSに投稿して、自分専用リンクへ届ける</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+
+    <!-- STEP 1 -->
+    <div class="step-card">
+      <div class="step-eyebrow"><span class="step-num">STEP 1</span></div>
+      <h3>準備：Amazonアソシエイトのアカウントを開設する</h3>
+      <p class="sub">まずはAmazon公式の紹介制度「Amazonアソシエイト」に登録します。</p>
+
+      <div class="action">
+        <b>①Amazonアソシエイトに申請</b><br>
+        <a href="https://affiliate.amazon.co.jp/" target="_blank" rel="noopener">Amazonアソシエイト公式ページ</a>から登録します。発信予定のSNSアカウント（Instagram、Xなど）のURLを申請時に登録しましょう。
+      </div>
+
+      <div class="fix">
+        <b>⚠️ SNSごとの登録を忘れずに：</b>すでに他のSNSやブログでアソシエイトの審査に通っている場合でも、新しく紹介するアカウントは管理画面から「メディアの追加登録」が別途必要です。未登録のアカウント経由の売上は、規約違反として報酬の対象になりません。
+      </div>
+
+      <div class="action">
+        <b>②紹介リンクの発行方法を覚える</b><br>
+        登録完了後、Amazonにログインした状態で商品ページを開くと、画面上部に「アソシエイト・ツールバー」が表示されます。そこから1クリックで「自分専用の短縮リンク」が作れます。
+      </div>
+
+       <img src="images/img2.png" style="width:100%; border-radius:14px;">
+
+      <div class="tip">
+        <b>💡ポイント：</b>登録後、180日以内に登録SNS経由で「3回以上の適格販売」を達成すると、本審査（正式承認）に進みます。まずは焦らず、一つのジャンルに絞って発信を続けることが近道です。
+      </div>
+
+      <div class="fix">
+        <b>⚠️注意：</b>自分でリンクを踏んで購入する「自己購入」や、家族・知人に「このリンクから買って」と頼んで成果をつくることは、規約でカウント対象外＝違反にあたります。あくまで発信を見てくれた人が自然に購入してくれるのを待ちましょう。
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-card">
+      <div class="step-eyebrow"><span class="step-num">STEP 2</span></div>
+      <h3>リサーチ：AIで「売れやすい商品」を見つける</h3>
+      <p class="sub">自分ひとりで悩んで探す必要はありません。AIに「売れる商品」を見つけてもらいましょう。</p>
+
+      <div class="prompt-box">
+ <span class="tag">AIへの指示例</span>「Amazonで最近人気を集めている『便利家事グッズ』または『デスク周りの便利ガジェット』のジャンルで、レビュー評価が★4.2以上かつ悩み解決につながる商品を5つピックアップして、それぞれの人気理由を箇条書きで教えて。」
+      </div>
+
+      <p><b>狙い目の商品ジャンル：</b></p>
+      <p class="sub">
+        ・「悩みを解決するグッズ」（例：背中が痛くならないクッション、カビが生えにくいバス用品）<br>
+        ・「タイムパフォーマンス向上」（例：ほったらかし調理家電、時短掃除グッズ）<br>
+        ・「コスパ最強アイテム」（例：1000円台で買える高機能イヤホンなど）
+      </p>
+
+     
+
+    <!-- STEP 3 -->
+    <div class="step-card">
+      <div class="step-eyebrow"><span class="step-num">STEP 3</span></div>
+      <h3>作成：AIで「紹介文・投稿台本」を作る</h3>
+      <p class="sub">選んだ商品の魅力を伝える文章や動画台本を、日本語が得意なAI（ClaudeやChatGPTなど）に一瞬で書いてもらいます。</p>
+
+      <div class="prompt-box"><span class="tag">AIへの指示例</span>
+「以下のAmazon商品の特徴をもとに、Instagramのリール（またはXの投稿）で『思わずクリックしたくなる紹介文』を作成して。読者の悩みに共感し、どう生活が変わるかを具体的に伝えてください。
+
+商品名：〇〇
+特徴：〇〇」
+      </div>
+
+      <img src="images/img3.png" style="width:100%; border-radius:14px;">
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-card">
+      <div class="step-eyebrow"><span class="step-num">STEP 4</span></div>
+      <h3>投稿：SNSへ投稿して、リンクを届ける</h3>
+      <p class="sub">作成したテキストや動画を使って、SNSで紹介していきます。ここは規約上、いちばん丁寧に進めたいステップです。</p>
+
+      <div class="action">
+        <b>①リールを投稿する</b><br>
+        「これ買って生活変わった！」という悩み解決リールを投稿します。キャプション冒頭には <b>「#PR」「広告」</b>など、広告だと一目でわかる表示を入れましょう（2023年10月からのステマ規制で法律上の義務になっています）。
+      </div>
+
+      <div class="action">
+        <b>②紹介リンクへ誘導する</b><br>
+        キャプションや動画内で「くわしいリンクはストーリーズ／プロフィールにあるよ」と伝え、ストーリーズのリンクスタンプやプロフィールリンク（Linktree等）に、STEP1で発行した<b>自分専用の紹介リンク</b>を設置します。
+      </div>
+
+      <div class="fix">
+        <b>⚠️ここが一番大事なポイント：</b>紹介リンクそのものを個別メッセージ（DM）で直接送る行為は、規約で禁止されています。コメントやDMで質問が来た場合も、案内するのは「ストーリーズ／プロフィールを見てね」までにして、実際の紹介リンクは必ず「誰でも見られる公開ページ」の中に設置しましょう。
+      </div>
+
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="signboard">
+      <span class="section-kicker">必ず守るルール</span>
+      <h2>⚠️ これを知らずに始めると危険です</h2>
+      <p style="color:#f0e8d4;font-size:15.5px;margin-top:4px;">Amazonアソシエイトには厳しい規約があります。知らずに始めるとアカウント停止になるため、必ず以下を守りましょう。</p>
+
+      <div class="rule">
+        <div class="n">1</div>
+        <div>
+          <b>参加している旨を明記する</b>
+          <p>プロフィール欄やページ内に必ず定型文（または同等の表記）を記載します。<br>表記例：「Amazonのアソシエイトとして、［あなたの名称］は適格販売により収入を得ています。」</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="n">2</div>
+        <div>
+          <b>広告だとわかる表示をする</b>
+          <p>Amazon規約の表記とは別に、法律（景品表示法）で「#PR」「広告」など一目でわかる表示が投稿本文にも必要です。</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="n">3</div>
+        <div>
+          <b>紹介リンクをDMで直接送らない</b>
+          <p>メールやLINE、DM内に紹介URLを直接載せるのは規約違反です。必ず「公開されているページ（ストーリーズやプロフィールリンクなど）」へ一旦誘導し、そこにリンクを設置してください。</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="n">4</div>
+        <div>
+          <b>自己購入・身内への依頼はしない</b>
+          <p>自分や家族・知人に購入を頼んで成果をつくる行為は、カウント対象外かつ規約違反です。</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="n">5</div>
+        <div>
+          <b>紹介するSNSごとに登録する</b>
+          <p>新しいアカウントで紹介を始める前に、管理画面からそのアカウントを追加登録しておきましょう。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <footer>🍄 おまめ と きの子 🐾</footer>
+
+
+</body>
+</html>
