@@ -44,13 +44,14 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    position:relative;
-    padding:64px 0 48px;
-    background:
-      radial-gradient(circle at 15% 20%, rgba(166,61,64,0.09), transparent 45%),
+    position: relative;
+    padding: 64px 0 48px;
+    background: radial-gradient(circle at 15% 20%, rgba(166,61,64,0.09), transparent 45%),
       radial-gradient(circle at 85% 0%, rgba(79,93,58,0.10), transparent 50%),
       var(--cream);
-    overflow:hidden;
+    overflow: hidden;
+    -webkit-box-shadow: inset 0px 0px;
+    box-shadow: inset 0px 0px;
   }
   .badge{
     display:inline-flex;align-items:center;gap:6px;
@@ -60,21 +61,22 @@
     margin-bottom:22px;
   }
   .hero h1{
-    display:block;
-    width:100%;
-    box-sizing:border-box;
-    font-size:clamp(24px, 5vw, 36px);
-    line-height:1.6;
-    margin:0 0 14px;
-    background-color:var(--brick);
-    color:#ffffff;
-    padding:0.55em 0.6em;
-    border-radius:6px;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: clamp(24px, 5vw, 36px);
+    line-height: 1.6;
+    margin: 0 0 14px;
+    background-color: var(--brick);
+    color: #ffffff;
+    padding: 0.55em 0.6em;
+    border-radius: 6px;
+    text-align: center;
   }
   .hero h1 .accent{color:var(--cream);
-	font-size:48px;}
+	font-size:100%;}
   .hero p.lead{
-    font-size:17.5px;color:var(--ink-soft);max-width:86ch;margin:0 0 28px;
+    font-size:16.5px;color:var(--ink-soft);max-width:86ch;margin:0 0 28px;
   }
   .hero-figure{
     display:flex;align-items:center;gap:16px;
@@ -97,8 +99,13 @@
     display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;
   }
   .pill{
-    background:var(--card);border:1px solid var(--line);
-    border-radius:999px;padding:8px 16px;font-size:17.5px;color:var(--moss-deep);font-weight:700;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 15px;
+    color: var(--moss-deep);
+    font-weight: 700;
   }
 
   /* ---------- SECTION HEADERS ---------- */
@@ -293,7 +300,8 @@
 <section class="hero">
   <div class="wrap">
     <span class="badge">🍄 きの子の在宅ワーク研究室</span>
-    <h1><span style="white-space:nowrap;">スキルなし・在庫なし・費用ゼロ。</span><br><span class="accent">「AI×Amazon」ガイド</h1>
+    <h1><span style="white-space:nowrap;">スキルなし・在庫なし・費用ゼロ。<br>
+    「AI×Amazon」ガイド</span><br></h1>
 	    <img src="images/img1.jpg" style="width:100%; border-radius:14px;">
 
     <p class="lead">むずかしい専門知識はいりません。AIに手伝ってもらいながら、おうちで少しずつ育てていく「AI×Amazonアソシエイト」のはじめかたを、順番にお話しします。🐾</p>
@@ -400,7 +408,7 @@
 特徴：〇〇」
       </div>
 
-      <img src="images/img3.png" style="width:100%; border-radius:14px;">
+      <img src="images/img3.jpg" style="width:100%; border-radius:14px;">
     </div>
 
     <!-- STEP 4 -->
@@ -478,8 +486,6 @@
     </div>
   </div>
 </section>
-
-
   <footer>🍄 おまめ と きの子 🐾</footer>
 
 
